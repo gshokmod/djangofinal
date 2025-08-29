@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Список замовлень{% endblock %}
+{% block content %}
+    <h1>Список замовлень</h1>
+    {% if order_list %}
+        {% for order in order_list %}
+            <h2>Замовлення #{{ order.id }} - {{ order.created_at|date:"d.m.Y H:i" }}</h2>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Назва товару</th>
+                        <th>Кількість</th>
+                        <th>Ціна</th>
+                        <th>Сума</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order.items.all %}
+                        <tr>
+                            <td>{{ item.product.name }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>{{ item.price }} грн</td>
+                            <td>{{ item.get_total }} грн</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3">Загальна сума:</td>
+                        <td>{{ order.total_price }} грн</td>
+                    </tr>
+                </tfoot>
+            </table>
+        {% empty %}
+            <p>У цьому замовленні немає товарів.</p>
+        {% endfor %}
+    {% else %}
+        <p>У вас ще немає замовлень.</p>
+    {% endif %}
+{% endblock %}

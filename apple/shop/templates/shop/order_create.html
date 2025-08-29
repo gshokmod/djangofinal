@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load shop_tags %}
+{% block title %}Оформлення замовлення{% endblock %}
+{% block content %}
+    <h1>Оформлення замовлення</h1>
+    {% if cart_items %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Продукт</th>
+                    <th>Кількість</th>
+                    <th>Ціна</th>
+                    <th>Сума</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.product.price }} грн</td>
+                        <td>{{ item.product.price|mul:item.quantity }} грн</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3">Загальна сума:</td>
+                    <td>{{ total_price }} грн</td>
+                </tr>
+            </tfoot>
+        </table>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">Підтвердити замовлення</button>
+        </form>
+    {% else %}
+        <p>Кошик порожній!</p>
+        <a href="{% url 'product_list' %}" class="btn btn-primary">Повернутися до товарів</a>
+    {% endif %}
+{% endblock %}

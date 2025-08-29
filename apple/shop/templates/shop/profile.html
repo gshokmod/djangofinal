@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Мій профіль{% endblock %}
+{% block content %}
+    <h1>Мій профіль</h1>
+
+    <h2>Список замовлень</h2>
+    {% if orders %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Номер замовлення</th>
+                    <th>Дата</th>
+                    <th>Статус</th>
+                    <th>Загальна сума</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td>{{ order.id }}</td>
+                        <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+                        <td>{{ order.status }}</td>
+                        <td>{{ order.total_price }} грн</td>
+                        <td>
+                            <a href="{% url 'order_detail' order.id %}" class="btn btn-primary btn-sm">Деталі</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>У вас ще немає замовлень.</p>
+    {% endif %}
+{% endblock %}

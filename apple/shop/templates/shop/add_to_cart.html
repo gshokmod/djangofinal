@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Додано до кошика{% endblock %}
+{% block content %}
+    <h1>Товар додано!</h1>
+    <p>{{ product.name }} успішно додано до кошика (кількість: {{ add_to_cart_form.instance.quantity }}).</p>
+    <a href="{% url 'product_list' %}" class="btn btn-primary">Продовжити покупки</a>
+    <a href="{% url 'cart' %}" class="btn btn-success">Перейти до кошика</a>
+{% endblock %}

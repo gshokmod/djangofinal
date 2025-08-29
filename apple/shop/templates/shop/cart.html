@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Кошик{% endblock %}
+{% block content %}
+    <h1>Ваш кошик</h1>
+    {% if items %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Продукт</th>
+                    <th>Кількість</th>
+                    <th>Ціна</th>
+                    <th>Сума</th>
+                    <th>Дія</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ item.product.price }} грн</td>
+                        <td>{{ item.total }} грн</td>
+                        <td>
+                            <a href="{% url 'remove_from_cart' cart_item_id=item.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Ви впевнені, що хочете видалити цей товар?')">Видалити</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3">Загальна сума:</td>
+                    <td>{{ total_price }} грн</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+        <a href="{% url 'order_create' %}" class="btn btn-primary">Оформити замовлення</a>
+    {% else %}
+        <p>Ваш кошик порожній.</p>
+        <a href="{% url 'product_list' %}" class="btn btn-primary">Повернутися до товарів</a>
+    {% endif %}
+{% endblock %}
